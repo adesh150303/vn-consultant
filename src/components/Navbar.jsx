@@ -31,7 +31,7 @@ function Navbar() {
             <img
               src={logo}
               alt="VN Consulting Engineers"
-              className="h-17 md:h-17 w-auto object-contain"
+              className="h-16 w-auto object-contain"
             />
           </Link>
 
@@ -56,7 +56,7 @@ function Navbar() {
 
                     <span
                       className={`absolute left-0 -bottom-2 h-[2px] bg-amber-500 transition-all duration-300 ${
-                        isActive ? "w-full" : "w-0 group-hover:w-full"
+                        isActive ? "w-full" : "w-0"
                       }`}
                     />
                   </>
@@ -66,7 +66,7 @@ function Navbar() {
 
           </nav>
 
-          {/* Right Side */}
+          {/* Desktop Right */}
           <div className="hidden lg:flex items-center gap-4">
 
             <a
@@ -86,23 +86,19 @@ function Navbar() {
 
             <Link
               to="/contact"
-              className="bg-amber-500 hover:bg-amber-600 text-white font-semibold px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transition duration-300"
+              className="bg-amber-500 hover:bg-amber-600 text-white font-semibold px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transition"
             >
               Request Consultation
             </Link>
 
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden"
+            className="lg:hidden text-slate-800"
           >
-            {isOpen ? (
-              <X size={30} />
-            ) : (
-              <Menu size={30} />
-            )}
+            {isOpen ? <X size={30} /> : <Menu size={30} />}
           </button>
 
         </div>
@@ -110,13 +106,14 @@ function Navbar() {
       </div>
 
       {/* Mobile Menu */}
-
       <div
         className={`lg:hidden overflow-hidden transition-all duration-300 ${
-          isOpen ? "max-h-96 border-t border-slate-200" : "max-h-0"
+          isOpen
+            ? "max-h-screen border-t border-slate-200"
+            : "max-h-0"
         }`}
       >
-        <div className="bg-white px-6 py-6 space-y-5">
+        <div className="bg-white px-6 py-6 space-y-5 overflow-y-auto max-h-[calc(100vh-80px)]">
 
           {navItems.map((item) => (
             <NavLink
@@ -125,33 +122,34 @@ function Navbar() {
               onClick={() => setIsOpen(false)}
               className={({ isActive }) =>
                 isActive
-                  ? "block text-amber-500 font-semibold"
-                  : "block text-slate-700 hover:text-amber-500 transition"
+                  ? "block text-amber-500 font-semibold text-lg"
+                  : "block text-slate-700 hover:text-amber-500 transition text-lg"
               }
             >
               {item.name}
             </NavLink>
           ))}
 
+          {/* Phone */}
           <a
             href="tel:+919970024034"
-            className="flex items-center gap-3 bg-slate-100 rounded-xl px-4 py-3"
+            className="flex items-center gap-3 bg-slate-100 hover:bg-slate-200 rounded-xl px-4 py-4 transition"
           >
             <Phone
-              size={18}
+              size={20}
               className="text-amber-500"
             />
 
-            <span className="font-medium">
+            <span className="font-medium text-slate-700">
               +91 99700 24034
             </span>
-
           </a>
 
+          {/* CTA */}
           <Link
             to="/contact"
             onClick={() => setIsOpen(false)}
-            className="block text-center bg-amber-500 hover:bg-amber-600 text-white py-3 rounded-xl font-semibold transition"
+            className="block w-full text-center bg-amber-500 hover:bg-amber-600 text-white py-4 rounded-xl font-semibold shadow-lg transition"
           >
             Request Consultation
           </Link>
