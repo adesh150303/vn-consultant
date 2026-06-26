@@ -1,24 +1,44 @@
 import { MessageCircle } from "lucide-react";
 
 function WhatsAppButton() {
+  const message = encodeURIComponent(
+    `Hello VN Consulting Engineers,
+
+I would like to enquire about your structural engineering consultancy services.
+
+Project Type:
+Location:
+Requirement:
+
+Please get in touch with me.
+
+Thank you.`
+  );
+
   return (
-    <a
-      href="https://wa.me/919970024034?text=Hello%20V%20N%20Consultant,%20I%20would%20like%20to%20know%20more%20about%20your%20structural%20engineering%20and%20consultancy%20services."
-      target="_blank"
-      rel="noopener noreferrer"
-      className="fixed bottom-5 right-5 md:bottom-6 md:right-6 z-50"
-      aria-label="WhatsApp Us"
-    >
-      <div className="bg-green-500 hover:bg-green-600 text-white px-4 md:px-5 py-3 rounded-full shadow-2xl ring-4 ring-green-200 flex items-center gap-2 transition-all duration-300 hover:scale-105">
+    <div className="fixed bottom-6 right-6 z-50 group">
 
-        <MessageCircle size={22} />
-
-        <span className="font-semibold hidden sm:block">
-          WhatsApp Us
-        </span>
-
+      {/* Tooltip */}
+      <div className="absolute right-16 top-1/2 -translate-y-1/2 bg-slate-900 text-white text-sm px-4 py-2 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition duration-300 whitespace-nowrap">
+        Chat with us
       </div>
-    </a>
+
+      {/* Button */}
+      <a
+        href={`https://wa.me/919970024034?text=${message}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp"
+        className="relative flex items-center justify-center w-16 h-16 rounded-full bg-green-500 hover:bg-green-600 shadow-2xl transition duration-300 hover:scale-110"
+      >
+        {/* Pulse Animation */}
+        <span className="absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-30 animate-ping"></span>
+
+        {/* Icon */}
+        <MessageCircle size={30} className="relative text-white" />
+      </a>
+
+    </div>
   );
 }
 

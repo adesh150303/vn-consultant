@@ -88,13 +88,7 @@ function Contact() {
                   <span>Industrial & Commercial Structures</span>
                 </div>
 
-                <div className="flex items-center gap-3">
-                  <CheckCircle
-                    size={20}
-                    className="text-amber-500"
-                  />
-                  <span>Peer Review & Value Engineering</span>
-                </div>
+
 
               </div>
 

@@ -27,10 +27,10 @@ function Counter({ end }) {
 
 function Stats() {
   const stats = [
-    { number: 100, label: "Projects Completed" },
+    { number: 1000, label: "Projects Completed" },
     { number: 10, label: "Years Experience" },
-    { number: 100, label: "Consultations Delivered" },
-    { number: 100, label: "Client Satisfaction" },
+    { number: 1000, label: "Consultations Delivered" },
+    { number: 1000, label: "Client Satisfaction" },
   ];
 
   return (

@@ -11,86 +11,80 @@ function WhyChooseUs() {
   const features = [
     {
       icon: HardHat,
-      title: "Experienced Engineers",
+      title: "Experienced Structural Consultants",
       description:
-        "Professional expertise in structural engineering and consultancy services.",
+        "Led by Mr. Vaibhav Laxman Nimase (B.E. Civil, M.E. Structure) with expertise in structural engineering since 2016.",
     },
     {
       icon: ShieldCheck,
-      title: "Quality Assurance",
+      title: "Safe & Code-Compliant Designs",
       description:
-        "Commitment to quality, safety, and industry standards in every project.",
+        "Every project is designed in accordance with relevant Indian Standards and modern engineering practices.",
     },
     {
       icon: Building2,
-      title: "Modern Engineering Tools",
+      title: "Wide Project Experience",
       description:
-        "Using advanced software and modern design methodologies.",
+        "Successfully delivering structural consultancy for residential, commercial, industrial and institutional developments.",
     },
     {
       icon: Calculator,
-      title: "Cost Effective Solutions",
+      title: "Economical Engineering Solutions",
       description:
-        "Practical and economical designs without compromising safety.",
+        "Optimized structural systems that balance safety, performance and construction cost.",
     },
     {
       icon: Clock3,
-      title: "Timely Delivery",
+      title: "Timely Project Delivery",
       description:
-        "Projects completed within committed timelines and milestones.",
+        "Efficient planning and responsive coordination help us deliver quality engineering within committed timelines.",
     },
     {
       icon: Users,
-      title: "Client Focused Approach",
+      title: "Client-Centric Approach",
       description:
-        "Building long-term relationships through trust and transparency.",
+        "We believe in transparent communication, practical guidance and long-term professional relationships.",
     },
   ];
 
   return (
-    <section className="relative py-16 md:py-20 bg-gradient-to-b from-slate-50 to-white overflow-hidden">
-
-      {/* subtle background glow */}
-      <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top,rgba(251,191,36,0.25),transparent_60%)]" />
-
-      <div className="max-w-7xl mx-auto px-6 relative">
-
-        {/* Header */}
-        <div className="text-center mb-16">
-
-          <span className="text-amber-500 uppercase tracking-widest font-semibold">
-            Why Choose VN Consultant
+    <section className="py-24 bg-slate-50">
+      <div className="max-w-7xl mx-auto px-6">
+        {/* Heading */}
+        <div className="text-center max-w-3xl mx-auto">
+          <span className="text-amber-500 uppercase tracking-[0.25em] text-sm font-semibold">
+            Why Choose Us
           </span>
 
-          <h2 className="text-4xl md:text-5xl font-bold mt-3 text-slate-900">
-            Engineering Excellence You Can Trust
+          <h2 className="mt-4 text-4xl md:text-5xl font-bold text-slate-900">
+            Trusted Structural Engineering Expertise
           </h2>
 
-          <p className="mt-4 text-slate-600 max-w-3xl mx-auto leading-7">
-            We combine technical expertise, practical solutions,
-            and client-focused service to deliver safe and efficient structural designs.
+          <p className="mt-6 text-slate-600 leading-8">
+            Since 2016, VN Consulting Engineers has been delivering
+            dependable structural engineering consultancy with a strong
+            focus on safety, quality, innovation, and long-term value.
           </p>
-
         </div>
 
-        {/* Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-
-          {features.map((item, i) => {
+        {/* Cards */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
+          {features.map((item) => {
             const Icon = item.icon;
 
             return (
               <div
                 key={item.title}
-                className="group relative bg-white/70 backdrop-blur-xl border border-slate-200 rounded-2xl p-8 shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-300"
+                className="group bg-white rounded-3xl p-8 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition duration-300"
               >
-
-                {/* icon circle */}
-                <div className="w-14 h-14 flex items-center justify-center rounded-full bg-amber-50 text-amber-500 group-hover:bg-amber-500 group-hover:text-white transition-all duration-300 shadow-sm">
-                  <Icon size={26} />
+                <div className="w-16 h-16 rounded-2xl bg-amber-50 flex items-center justify-center group-hover:bg-amber-500 transition">
+                  <Icon
+                    size={30}
+                    className="text-amber-500 group-hover:text-white transition"
+                  />
                 </div>
 
-                <h3 className="text-xl font-bold text-slate-900 mt-6">
+                <h3 className="mt-7 text-2xl font-semibold text-slate-900">
                   {item.title}
                 </h3>
 
@@ -98,15 +92,25 @@ function WhyChooseUs() {
                   {item.description}
                 </p>
 
-                {/* subtle bottom accent */}
-                <div className="w-0 group-hover:w-16 h-1 bg-amber-500 mt-6 rounded-full transition-all duration-300"></div>
-
+                <div className="mt-6 h-1 w-14 rounded-full bg-amber-500 group-hover:w-24 transition-all duration-300"></div>
               </div>
             );
           })}
-
         </div>
 
+        {/* Bottom Highlight */}
+        <div className="mt-20 bg-slate-900 rounded-3xl p-10 md:p-14 text-center text-white">
+          <h3 className="text-3xl font-semibold">
+            Engineering Solutions Built on Experience & Integrity
+          </h3>
+
+          <p className="mt-5 text-slate-300 max-w-3xl mx-auto leading-8">
+            From structural design consultancy and peer review to
+            retrofitting, strengthening, and site quality inspections,
+            we provide comprehensive engineering solutions tailored to
+            every project's unique requirements.
+          </p>
+        </div>
       </div>
     </section>
   );
